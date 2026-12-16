@@ -43,7 +43,7 @@ type FieldValueType = 'Text' | 'TextArea' | 'Number' | 'Decimal' | 'Currency' | 
  * a setting worth authoring. `keHE Portfolio Dashboard` has one admin-owned setting: its source
  * object, stored as the field definition's `relatedObjectSlug`.
  */
-type PageWidgetType = 'basic-table' | 'DataTable' | 'DataTableExpandable' | 'DataList' | 'DateList' | 'DataTableFilter' | 'DataTablePageHeader' | 'GlobalSearch' | 'Metric' | 'Timeline' | 'Notice' | 'NoticeList' | 'CustomObjectDataPoint' | 'CustomObjectDataPointMultiple' | 'EsriMapV3' | 'GoogleMap' | 'MiniMap' | 'SiteSelectionList' | 'SiteSelectionDetails' | 'MarketResearchList' | 'MarketResearchDetails' | 'AddPropertyDialog' | 'AddPropertyDialogV2' | 'AddLeaseDialog' | 'AddSimpleRecordDialog' | 'AddLeaseRecordDialog' | 'AddLeaseAdHocChargesRecordDialog' | 'AddLeaseScheduledBasePaymentsRecordDialog' | 'AddLeaseCriticalScheduleRecordDialog' | 'Notes' | 'SitePlan' | 'Gallery' | 'Documents' | 'LeaseDocument' | 'AbstractSummary' | 'NewLeaseWizard' | 'NewLeaseWizardV2' | 'FinancialsTable' | 'Tasks' | 'Contacts' | 'keHE Portfolio Dashboard';
+type PageWidgetType = 'basic-table' | 'DataTable' | 'DataTableExpandable' | 'DataList' | 'DateList' | 'DataTableFilter' | 'DataTablePageHeader' | 'GlobalSearch' | 'Metric' | 'Timeline' | 'Notice' | 'NoticeList' | 'CustomObjectDataPoint' | 'CustomObjectDataPointMultiple' | 'EsriMapV3' | 'GoogleMap' | 'MiniMap' | 'SiteSelectionList' | 'SiteSelectionDetails' | 'MarketResearchList' | 'MarketResearchDetails' | 'AddPropertyDialog' | 'AddPropertyDialogV2' | 'AddLeaseDialog' | 'AddSimpleRecordDialog' | 'AddLeaseRecordDialog' | 'AddLeaseAdHocChargesRecordDialog' | 'AddLeaseScheduledBasePaymentsRecordDialog' | 'AddLeaseCriticalScheduleRecordDialog' | 'Notes' | 'SitePlan' | 'StaticText' | 'Gallery' | 'Documents' | 'LeaseDocument' | 'AbstractSummary' | 'NewLeaseWizard' | 'NewLeaseWizardV2' | 'FinancialsTable' | 'PipelineSettings' | 'Pipeline' | 'Tasks' | 'Contacts' | 'keHE Portfolio Dashboard';
 /**
  * Types no longer offered in the admin's menu, but still held by fields saved before they were
  * withdrawn.
@@ -126,6 +126,7 @@ declare const FieldDefinitionTypes: {
     readonly AddLeaseCriticalScheduleRecordDialog: "AddLeaseCriticalScheduleRecordDialog";
     readonly Notes: "Notes";
     readonly SitePlan: "SitePlan";
+    readonly StaticText: "StaticText";
     readonly Gallery: "Gallery";
     readonly Documents: "Documents";
     readonly LeaseDocument: "LeaseDocument";
@@ -133,6 +134,8 @@ declare const FieldDefinitionTypes: {
     readonly NewLeaseWizard: "NewLeaseWizard";
     readonly NewLeaseWizardV2: "NewLeaseWizardV2";
     readonly FinancialsTable: "FinancialsTable";
+    readonly PipelineSettings: "PipelineSettings";
+    readonly Pipeline: "Pipeline";
     readonly Tasks: "Tasks";
     readonly Contacts: "Contacts";
     readonly KeHEPortfolioDashboard: "keHE Portfolio Dashboard";

@@ -494,6 +494,11 @@ interface CurrencyFieldConfig extends FieldConfigExtras {
     placeholder: string;
     showClear: boolean;
     allowEmpty: boolean;
+    /** As on `NumberFieldConfig`: a leading minus or the accounting `($1,234.50)`. Display only —
+        the stored amount keeps its minus sign either way. */
+    negativeFormat: NumberNegativeFormat;
+    /** As on `NumberFieldConfig`: draw a negative amount in the error colour. Off by default. */
+    showNegativeInRed: boolean;
     size: FieldInputSize;
 }
 declare const DEFAULT_CURRENCY_FIELD_CONFIG: CurrencyFieldConfig;
@@ -2228,6 +2233,9 @@ declare class CheckboxFieldInputComponent implements FieldRenderer<CheckboxField
  *
  * The stored value is the amount alone — no symbol, no separators — so this config decides only
  * how a number is *drawn*. See `CurrencyFieldConfig`.
+ *
+ * The negative-amount settings work as they do in `NumberFieldInputComponent`, because
+ * `p-inputnumber` supports neither. Red is a class on this host, and the accounting brackets are an overlay drawn while the control is not focused.
  */
 declare class CurrencyFieldInputComponent implements FieldRenderer<CurrencyFieldConfig, number | null> {
     readonly config: _angular_core.InputSignal<CurrencyFieldConfig>;
@@ -2266,6 +2274,21 @@ declare class CurrencyFieldInputComponent implements FieldRenderer<CurrencyField
     readonly locale: _angular_core.Signal<string | undefined>;
     /** `'medium'` is the theme's normal size, which PrimeNG spells as `undefined`. */
     readonly primeSize: _angular_core.Signal<"small" | "large" | undefined>;
+    /** Zero is not negative, and neither is an empty control. */
+    readonly isNegative: _angular_core.Signal<boolean>;
+    readonly showsNegativeInRed: _angular_core.Signal<boolean>;
+    /** Whether the control has the caret, so the accounting overlay can stand down while the
+        amount is being edited. `(1,234.50)` is not something that can be typed back. */
+    private readonly focused;
+    readonly showsParenthesised: _angular_core.Signal<boolean>;
+    /**
+     * The amount in accounting form, formatted from the same settings the control is given so the
+     * overlay cannot disagree with the number beneath it. If `Intl` rejects those settings (a
+     * backwards fraction-digit pair in a hand-edited config), the bare amount is used instead.
+     */
+    readonly parenthesisedValue: _angular_core.Signal<string>;
+    setFocused(next: boolean): void;
+    onBlur(): void;
     onValueChange(next: number | null | undefined): void;
     static ɵfac: _angular_core.ɵɵFactoryDeclaration<CurrencyFieldInputComponent, never>;
     static ɵcmp: _angular_core.ɵɵComponentDeclaration<CurrencyFieldInputComponent, "vcr-currency-field-input", never, { "config": { "alias": "config"; "required": true; "isSignal": true; }; "value": { "alias": "value"; "required": false; "isSignal": true; }; "fieldKey": { "alias": "fieldKey"; "required": false; "isSignal": true; }; "required": { "alias": "required"; "required": false; "isSignal": true; }; "disabled": { "alias": "disabled"; "required": false; "isSignal": true; }; "invalid": { "alias": "invalid"; "required": false; "isSignal": true; }; }, { "value": "valueChange"; "blurred": "blurred"; }, never, never, true, never>;
